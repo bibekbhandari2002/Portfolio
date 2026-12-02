@@ -1,6 +1,7 @@
 import { useState, useRef, FormEvent, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Lock, MapPin, Mail, Linkedin, Github, CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { Send, MapPin, Mail, Linkedin, Github, CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { SectionHeading } from '@/components/SectionHeading';
 import emailjs from '@emailjs/browser';
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -82,235 +83,160 @@ if (lastSubmit && Date.now() - lastSubmit < RATE_LIMIT_MS) {
 
 
   return (
-    <section id="contact" className="relative py-24">
-      <div className="absolute inset-0 hex-pattern opacity-20" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded border border-primary/30 bg-primary/5 mb-4">
-            <Lock className="w-4 h-4 text-primary" />
-            <span className="font-terminal text-sm text-primary">ENCRYPTED CHANNEL</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-orbitron font-bold text-foreground mb-2">
-            TRANSMISSION <span className="text-primary">CONSOLE</span>
-          </h2>
-          <p className="font-terminal text-muted-foreground">Deploy your thoughts here</p>
-        </motion.div>
+    <section id="contact" className="pt-20 sm:pt-28">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Get in touch"
+          description="Email is the best way to reach me. The form below sends to the same inbox."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Contact form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="p-6 rounded-lg cyber-border bg-card/50 backdrop-blur-sm">
-              <h3 className="font-orbitron font-bold text-foreground mb-2">
-                Ping me <span className="text-primary">with a message</span>
-              </h3>
-              
-              <form 
-                ref={formRef}
-                onSubmit={handleSubmit}
-                name="contactus"
-                method="POST"
-                data-netlify="true"
-                className="space-y-4 mt-6"
-                
-              >
-                <input
-                  type="text"
-                  name="company"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="hidden"
-                />
-                <input type="hidden" name="form-name" value="contactus" />
-                
-                <div>
-                  <label htmlFor="name" className="block font-terminal text-sm text-muted-foreground mb-2">
-                    Your name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    required
-                    className="w-full px-4 py-3 rounded bg-input border border-border font-terminal text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block font-terminal text-sm text-muted-foreground mb-2">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Email Address"
-                    required
-                    className="w-full px-4 py-3 rounded bg-input border border-border font-terminal text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block font-terminal text-sm text-muted-foreground mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    placeholder="Message"
-                    required
-                    rows={5}
-                    className="w-full px-4 py-3 rounded bg-input border border-border font-terminal text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-primary-foreground font-terminal font-bold hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      TRANSMITTING...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      &gt; Send
-                    </>
-                  )}
-                </motion.button>
-
-                {/* Status messages */}
-                {submitStatus === 'success' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 text-accent font-terminal text-sm"
-                  >
-                    <CheckCircle className="w-4 h-4" />
-                    Submitted Successfully!
-                  </motion.div>
-                )}
-
-                {submitStatus === 'error' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 text-destructive font-terminal text-sm"
-                  >
-                    <XCircle className="w-4 h-4" />
-                    Transmission failed. Please try again.
-                  </motion.div>
-                )}
-              </form>
-            </div>
-          </motion.div>
-
+        <div className="grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16">
           {/* Contact info */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-8"
+            transition={{ duration: 0.5 }}
+            className="space-y-6 text-[15px]"
           >
-            {/* Information */}
-            <div className="p-6 rounded-lg cyber-border bg-card/50 backdrop-blur-sm">
-              <h4 className="font-orbitron font-bold text-foreground mb-4">Information</h4>
-              <ul className="space-y-4">
-                <li className="flex items-center gap-3 font-terminal text-sm text-muted-foreground">
-                  <MapPin className="w-5 h-5 text-primary" />
-                  Andhra Pradesh, India
-                </li>
-                <li className="flex items-center gap-3 font-terminal text-sm">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <a 
-                    href="mailto:bibekavi22@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    bibekavi22@gmail.com
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Quick links */}
-            <div className="p-6 rounded-lg cyber-border bg-card/50 backdrop-blur-sm">
-              <h4 className="font-orbitron font-bold text-foreground mb-4">Quick Navigation</h4>
-              <div className="grid grid-cols-2 gap-2">
-                {['About', 'Research', 'Projects', 'Skills', 'Certifications', 'Achievements'].map((link) => (
+            <div>
+              <p className="text-sm text-muted-foreground mb-1">Email</p>
+              <div className="flex flex-col gap-2">
+                {['bibekavi22@gmail.com', 'bhandaribibek2002@gmail.com'].map((email) => (
                   <a
-                    key={link}
-                    href={`#${link.toLowerCase()}`}
-                    className="font-terminal text-sm text-muted-foreground hover:text-primary transition-colors"
+                    key={email}
+                    href={`mailto:${email}`}
+                    className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors break-all"
                   >
-                    &gt; {link}
+                    <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                    {email}
                   </a>
                 ))}
               </div>
             </div>
-
-            {/* Social links */}
-            <div className="p-6 rounded-lg cyber-border bg-card/50 backdrop-blur-sm">
-              <h4 className="font-orbitron font-bold text-foreground mb-4">Connect</h4>
-              <div className="flex gap-4">
-                <motion.a
-                  href="https://www.linkedin.com/in/bibek-bhandari/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded border border-border bg-input hover:border-primary hover:text-primary transition-all"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </motion.a>
-                <motion.a
+            <div>
+              <p className="text-sm text-muted-foreground mb-1">Location</p>
+              <p className="flex items-center gap-2 text-foreground">
+                <MapPin className="w-4 h-4 text-muted-foreground shrink-0" />
+                Kathmandu, Nepal
+              </p>
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground mb-2">Elsewhere</p>
+              <div className="flex gap-3">
+                <a
                   href="https://github.com/abhinavbibek"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded border border-border bg-input hover:border-primary hover:text-primary transition-all"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  className="p-2.5 rounded-full border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
                   aria-label="GitHub"
                 >
-                  <Github className="w-5 h-5" />
-                </motion.a>
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/bibek-bhandari/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-full border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </motion.div>
-        </div>
 
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 pt-8 border-t border-border text-center"
-        >
-          <p className="font-terminal text-sm text-muted-foreground">
-            <span className="text-primary">©</span> {new Date().getFullYear()} Bibek Bhandari. All systems secured.
-          </p>
-        </motion.div>
+          {/* Contact form */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+          >
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              name="contactus"
+              method="POST"
+              data-netlify="true"
+              className="surface p-6 sm:p-8 space-y-5"
+            >
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+              />
+              <input type="hidden" name="form-name" value="contactus" />
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                    Name
+                  </label>
+                  <input type="text" id="name" name="name" required className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all" />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                    Email
+                  </label>
+                  <input type="email" id="email" name="email" required className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                  Message
+                </label>
+                <textarea id="message" name="message" required rows={5} className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none" />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send message
+                  </>
+                )}
+              </button>
+
+              {/* Status messages */}
+              {submitStatus === 'success' && (
+                <p className="flex items-center gap-2 text-sm text-primary">
+                  <CheckCircle className="w-4 h-4" />
+                  Thanks, your message has been sent. I'll reply by email.
+                </p>
+              )}
+
+              {submitStatus === 'error' && (
+                <p className="flex items-center gap-2 text-sm text-destructive">
+                  <XCircle className="w-4 h-4" />
+                  The message couldn't be sent. Please try again in a minute, or email me directly.
+                </p>
+              )}
+            </form>
+          </motion.div>
+        </div>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-24 border-t border-border">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} Bibek Bhandari</p>
+          <p>Kathmandu, Nepal</p>
+        </div>
+      </footer>
     </section>
   );
 };

@@ -12,12 +12,12 @@ dist
 dist-ssr
 *.local
 
-
+# Environment variables - Always exclude actual .env file
 .env
 .env.local
 .env.production.local
 
-
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -28,7 +28,11 @@ dist-ssr
 *.sln
 *.sw?
 
+# Security-sensitive files
 *.map
 .cache
 .env*
 !.env.example
+
+# Personal CV (contains phone number and referee contacts)
+CV_PhD.pdf

@@ -10,54 +10,45 @@ const commands: Record<string, { output: string; action?: string }> = {
   research      - Navigate to Research section
   projects      - Navigate to Projects section
   skills        - Navigate to Skills section
-  certs         - Navigate to Certifications section
-  achievements  - Navigate to Achievements section
+  publications  - Navigate to Publications section
+  honors        - Navigate to Honors & Awards section
   contact       - Navigate to Contact section
-  whoami        - Display identity info
-  status        - Show system status
+  whoami        - Short profile
   clear         - Clear terminal
   exit          - Close terminal`
   },
   'whoami': {
-    output: `USER: Bibek Bhandari
-ROLE: Cybersecurity Researcher & Engineer
-AFFILIATION: SRM University AP
-STATUS: Active
-CLEARANCE: Level 5`
-  },
-  'status': {
-    output: `SYSTEM STATUS: OPERATIONAL
-THREAT LEVEL: LOW
-ENCRYPTION: AES-256
-CONNECTION: SECURE
-UPTIME: 99.9%`
+    output: `Bibek Bhandari
+B.Tech CSE, SRM University AP (2022–2026)
+Research: AI security and trustworthy machine learning
+Email: bibekavi22@gmail.com`
   },
   'about': {
-    output: 'Navigating to Identity Dossier...',
+    output: 'Going to About...',
     action: '#aboutme'
   },
   'research': {
-    output: 'Accessing Case Files...',
+    output: 'Going to Research...',
     action: '#research'
   },
   'projects': {
-    output: 'Loading Active Missions...',
+    output: 'Going to Projects...',
     action: '#projects'
   },
   'skills': {
-    output: 'Initializing Loaded Modules...',
+    output: 'Going to Skills...',
     action: '#skills'
   },
-  'certs': {
-    output: 'Fetching Credentials...',
-    action: '#certifications'
+  'publications': {
+    output: 'Going to Publications...',
+    action: '#publications'
   },
-  'achievements': {
-    output: 'Displaying Milestones...',
+  'honors': {
+    output: 'Going to Honors & Awards...',
     action: '#achievements'
   },
   'contact': {
-    output: 'Opening Encrypted Channel...',
+    output: 'Going to Contact...',
     action: '#contact'
   },
 };
@@ -185,7 +176,7 @@ export const TerminalInterface = () => {
                     <div className="w-3 h-3 rounded-full bg-accent/80" />
                   </div>
                   <span className="ml-2 font-terminal text-sm text-muted-foreground">
-                    veytrix@terminal
+                    bibek@site
                   </span>
                 </div>
                 <button
@@ -201,7 +192,7 @@ export const TerminalInterface = () => {
               <div className="p-4 font-terminal text-sm max-h-[300px] overflow-y-auto">
                 {/* Welcome message */}
                 <div className="text-muted-foreground mb-4">
-                  <p className="text-accent">VEYTRIX COMMAND INTERFACE v2.0</p>
+                  <p className="text-accent">Type help to see commands</p>
                   <p>Type 'help' for available commands.</p>
                   <p className="text-xs mt-1">Press Ctrl+K or ` to toggle terminal</p>
                 </div>
@@ -210,7 +201,7 @@ export const TerminalInterface = () => {
                 {history.map((entry, index) => (
                   <div key={index} className="mb-3">
                     <div className="flex items-center gap-2 text-foreground">
-                      <span className="text-primary">root@veytrix</span>
+                      <span className="text-primary">guest@bibek</span>
                       <span className="text-muted-foreground">:</span>
                       <span className="text-accent">~</span>
                       <span className="text-muted-foreground">$</span>
@@ -224,7 +215,7 @@ export const TerminalInterface = () => {
 
                 {/* Input line */}
                 <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-primary">root@veytrix</span>
+                  <span className="text-primary">guest@bibek</span>
                   <span className="text-muted-foreground">:</span>
                   <span className="text-accent">~</span>
                   <span className="text-muted-foreground">$</span>

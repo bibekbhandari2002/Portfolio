@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const typewriterTexts = [
-  "Cybersecurity Researcher",
-  "AI/LLM Security Analyst",
-  "Threat Hunter",
-  "Malware Analyst"
+  "AI Security Researcher",
+  "Adversarial Machine Learning",
+  "LLM and Agent Security",
+  "Privacy-Preserving Learning"
 ];
 
 export const HeroSection = () => {
@@ -64,7 +64,7 @@ export const HeroSection = () => {
             >
               <span className="inline-block px-4 py-2 rounded border border-primary/30 bg-primary/10 font-terminal text-sm text-primary mb-4">
                 <span className="animate-pulse inline-block w-2 h-2 bg-accent rounded-full mr-2" />
-                SYSTEM ACTIVE
+                B.Tech CSE, SRM University AP
               </span>
             </motion.div>
 
@@ -97,6 +97,9 @@ export const HeroSection = () => {
               transition={{ delay: 0.7 }}
               className="font-terminal text-sm text-muted-foreground mb-8 max-w-md mx-auto lg:mx-0"
             >
+              I study how machine learning systems fail when someone is actively trying to break them, and how to
+              build ones that hold up. Most of my recent work is on backdoor attacks, federated learning under
+              poisoning, and securing LLM agents that call external tools.
             </motion.p>
 
             {/* Stats */}
@@ -107,22 +110,29 @@ export const HeroSection = () => {
               className="flex justify-center lg:justify-start gap-8"
             >
               <div className="text-center">
-                <div className="text-4xl font-orbitron font-bold text-primary neon-text">4</div>
+                <div className="text-4xl font-orbitron font-bold text-primary neon-text">3</div>
                 <div className="font-terminal text-xs text-muted-foreground mt-1">
-                  Research<br /> Work
+                  Research<br />Projects
                 </div>
               </div>
               <div className="w-px bg-border" />
               <div className="text-center">
-                <div className="text-4xl font-orbitron font-bold text-primary neon-text">5+</div>
+                <div className="text-4xl font-orbitron font-bold text-primary neon-text">2</div>
                 <div className="font-terminal text-xs text-muted-foreground mt-1">
-                  Projects<br />Completed
+                  Conference<br />Papers
+                </div>
+              </div>
+              <div className="w-px bg-border" />
+              <div className="text-center">
+                <div className="text-4xl font-orbitron font-bold text-primary neon-text">9.65</div>
+                <div className="font-terminal text-xs text-muted-foreground mt-1">
+                  CGPA<br />out of 10
                 </div>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right side - Animation */}
+          {/* Right side - Image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -133,35 +143,18 @@ export const HeroSection = () => {
               {/* Glow effect */}
               <div className="absolute inset-0 rounded-full bg-primary/20 blur-3xl animate-pulse-glow" />
               
-              {/* Video container */}
+              {/* Image container */}
               <div className="relative rounded-lg overflow-hidden cyber-border p-2">
                 <img
-                  src="/image.png"
-                  alt="Cybersecurity visualization"
+                  src="/images/image.png"
+                  alt="Abstract illustration of AI security research"
                   className="w-full h-full object-cover rounded"
                 />
 
                 
-                {/* Video overlay */}
+                {/* Image overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent pointer-events-none" />
               </div>
-
-              {/* Floating elements */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 px-3 py-1 bg-card border border-primary/30 rounded font-terminal text-xs text-primary"
-              >
-                ACTIVE
-              </motion.div>
-              
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-4 -left-4 px-3 py-1 bg-card border border-accent/30 rounded font-terminal text-xs text-accent"
-              >
-                SECURED
-              </motion.div>
             </div>
           </motion.div>
         </div>

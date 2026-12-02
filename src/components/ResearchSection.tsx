@@ -1,124 +1,118 @@
 import { motion } from 'framer-motion';
-import { FlaskConical, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { SectionHeading } from '@/components/SectionHeading';
 
 const researchData = [
   {
-    title: "LLM Privacy Risk Evaluation & PII Masking Framework",
-    description: `Research-focused work on evaluating sensitive information disclosure risks in LLM-based chatbot systems using adversarial prompt testing techniques.
-Fine-tuned a DeBERTa-based model on ECHR datasets for PII identification and masking, achieving 94% detection accuracy. Mapped identified attack patterns and privacy leakage behaviors to MITRE ATLAS techniques for AI threat modeling and security evaluation.`,
-    year: "2025",
-    status: "COMPLETED"
+    title: "Dynamic Intervention for Misinformation Mitigation",
+    affiliation: "TULIP Lab, Deakin University, Australia (remote)",
+    supervisor: "Prof. Gang Li",
+    description: `My current project. It looks at how to step in while misinformation is spreading, choosing when and where to intervene as the situation changes rather than relying on a fixed, one-time response.`,
+    year: "2026–Present",
+    status: "IN PROGRESS",
+    outcome: "Ongoing"
   },
 
   {
-    title: "Trusted Boundary Protocol (TBP) for Secure Agentic AI Systems",
-    description: `Research project focused on designing a zero-trust security architecture for secure communication between autonomous AI agents across organizational trust boundaries.
-Developed a secure communication framework integrating mutual TLS (X.509), ECDSA-based message signing, SHA-256 provenance logging, and policy-driven trust validation pipelines. Evaluated resilience against prompt injection, replay attacks, orchestration abuse, tool misuse, and message tampering in distributed multi-agent environments.`,
-    year: "2025–2026",
-    status: "COMPLETED"
+    title: "Backdoor Persistence in Continual Learning (GRAFT)",
+    affiliation: "TULIP Lab, Deakin University, Australia (remote)",
+    supervisor: "Prof. Gang Li",
+    description: `A backdoor planted in a continual-learning model usually weakens as the model keeps learning new tasks. I looked at why this happens, and found that both drift in the parameters and drift in the intermediate representations of triggered inputs play a role.
+GRAFT pairs Orthogonal LoRA (O-LoRA), which keeps the backdoor in its own parameter subspace, with Trigger-Aware CKA Anchoring (TACA), which holds the representation geometry of triggered inputs in place. We tested it on SplitMNIST, PermutedMNIST and SplitCIFAR-10 with CNN-5 and ResNet-18, across six continual-learning methods (SI, EWC, LwF, DGR, A-GEM, O-LoRA). Attack success rate improved by up to 27.3 percentage points, and CKA analysis and ablations show where the gains come from.`,
+    year: "Nov 2025–2026",
+    status: "COMPLETED",
+    outcome: "Manuscript in preparation"
   },
 
   {
-    title: "TAP-FL: Trust-Aware Privacy-Preserving Federated Learning",
-    description: `Research on federated learning security under adversarial and heterogeneous environments using trust-aware aggregation and local differential privacy mechanisms.
-Studied robustness against malicious client updates, privacy–utility trade-offs, and interpretability stability under non-IID data distributions. Applied the framework to cross-domain credit risk assessment using heterogeneous learning models.`,
-    year: "2025–2026",
-    status: "COMPLETED"
+    title: "Trust-Aware and Privacy-Preserving Federated Learning (TAP-FL)",
+    affiliation: "SRM University AP (onsite)",
+    supervisor: "Dr. Banee Bandana Das",
+    description: `Federated learning for financial risk assessment has to cope with three problems at once: non-IID client data, clients that send poisoned updates, and privacy requirements. TAP-FL handles this by weighting clients according to how much the server trusts them and adding differential privacy to the updates.
+I compared it against existing robust aggregation methods under different client distributions and poisoning attacks, and used SHAP to check how privacy noise and adversarial updates changed the model's explanations. Under a sign-flip attack, attack success dropped from 0.742 to 0.249. In the cross-domain credit-risk setting, AUC went from 0.92 to 0.94 with F1 unchanged at 0.65.`,
+    year: "Jan 2026–Jun 2026",
+    status: "COMPLETED",
+    outcome: "Published at IEEE IAICT 2026",
+    link: "https://ieeexplore.ieee.org/document/11620953/"
   },
 
   {
-    title: "Adversarial Robustness Analysis of Deep Learning Models",
-    description: `Research internship work focused on studying adversarial evasion and poisoning attacks on deep neural networks under white-box threat settings.
-Performed perturbation-based robustness evaluation and analyzed classifier stability under adversarial conditions. Explored robustness–accuracy trade-offs and training-time hardening approaches for improving adversarial resilience.`,
-    year: "2025–Present",
-    status: "IN-PROGRESS"
+    title: "Zero-Trust Security for Agentic AI (Trusted Boundary Protocol)",
+    affiliation: "SRM University AP (onsite)",
+    supervisor: "Dr. Anusha Nalajala",
+    description: `When AI agents from different organizations talk to each other, there is very little stopping one from spoofing another's identity, tampering with messages, or hijacking the orchestration. This project set out to close those gaps.
+TBP is a layered zero-trust architecture built on mTLS/X.509 identity, ES256 message signing, policy enforcement, cognitive filtering, tool mediation and tamper-evident provenance. I implemented it as a 10-step Trust Gateway with a 29-field signed message schema, replay protection, tool and SSRF defenses, orchestration guardrails and SHA-256 provenance logs. It blocked all 14 attack variants in our evaluation suite.`,
+    year: "Jun 2025–Dec 2025",
+    status: "COMPLETED",
+    outcome: "Accepted at AICCoNS 2026 (Springer CCIS)"
   }
 ];
 
 export const ResearchSection = () => {
   return (
-    <section id="research" className="relative py-24 bg-secondary/30">
-      <div className="absolute inset-0 cyber-grid opacity-20" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded border border-primary/30 bg-primary/5 mb-4">
-            <FlaskConical className="w-4 h-4 text-primary" />
-            <span className="font-terminal text-sm text-primary">CASE FILES</span>
-          </div>
+    <section id="research" className="py-20 sm:py-28 bg-secondary border-y border-border">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="Research"
+          title="Research experience"
+          description="Work with research groups at Deakin University and SRM University AP."
+        />
 
-          <h2 className="text-3xl sm:text-4xl font-orbitron font-bold text-foreground mb-2">
-            RESEARCH <span className="text-primary">EXPERIENCE</span>
-          </h2>
-
-          <p className="font-terminal text-muted-foreground">
-            Research contributions in AI security, trustworthy systems, and adversarial machine learning
-          </p>
-        </motion.div>
-
-        {/* Research cards */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="space-y-6">
           {researchData.map((item, index) => (
-            <motion.div
+            <motion.article
               key={item.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group"
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              className="surface surface-hover p-6 sm:p-8 grid md:grid-cols-[180px_1fr] gap-4 md:gap-10"
             >
-              <div className="h-full p-6 rounded-lg cyber-border bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all">
-                {/* Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <FlaskConical className="w-5 h-5 text-primary" />
+              {/* Meta */}
+              <div className="text-sm">
+                <p className="font-medium text-foreground">{item.year}</p>
+                <p className="mt-1 text-muted-foreground">{item.affiliation}</p>
+                <span
+                  className={`inline-block mt-3 px-2.5 py-1 rounded-full text-xs font-medium ${
+                    item.status === 'IN PROGRESS'
+                      ? 'bg-primary/10 text-primary'
+                      : 'bg-secondary text-muted-foreground border border-border'
+                  }`}
+                >
+                  {item.status === 'IN PROGRESS' ? 'Ongoing' : 'Completed'}
+                </span>
+              </div>
 
-                    <span
-                      className={`px-2 py-1 rounded font-terminal text-xs ${
-                        item.status === 'IN PROGRESS'
-                          ? 'bg-warning/20 text-warning border border-warning/30'
-                          : 'bg-accent/20 text-accent border border-accent/30'
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                  </div>
-
-                  <span className="font-terminal text-xs text-muted-foreground">
-                    {item.year}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-lg font-orbitron font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
+              {/* Body */}
+              <div>
+                <h3 className="font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground">
                   {item.title}
                 </h3>
+                <p className="mt-1 text-sm text-muted-foreground">Supervisor: {item.supervisor}</p>
 
-                {/* Description */}
-                <div className="font-terminal text-sm text-muted-foreground space-y-2">
+                <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/80">
                   {item.description.split('\n').map((line, i) => (
                     <p key={i}>{line}</p>
                   ))}
                 </div>
 
-                {/* Bottom decoration */}
-                <div className="mt-6 pt-4 border-t border-border/50">
-                  <div className="flex items-center gap-2 text-primary/60">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                    <span className="font-terminal text-xs">
-                      TRUSTWORTHY AI RESEARCH
-                    </span>
-                  </div>
+                <div className="mt-5 text-sm">
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+                    >
+                      {item.outcome}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="text-muted-foreground">{item.outcome}</span>
+                  )}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

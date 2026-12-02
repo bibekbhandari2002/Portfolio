@@ -3,8 +3,6 @@ import { motion } from 'framer-motion';
 
 export const CyberHUD = () => {
   const [time, setTime] = useState(new Date());
-  const [threatLevel, setThreatLevel] = useState('LOW');
-  const [systemStatus, setSystemStatus] = useState('OPERATIONAL');
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -25,18 +23,11 @@ export const CyberHUD = () => {
       >
         <div className="flex justify-between items-center px-4 py-2 bg-gradient-to-b from-background/80 to-transparent backdrop-blur-sm">
           <div className="flex items-center gap-4 font-terminal text-xs text-muted-foreground">
-            <span className="hidden sm:inline">
-              <span className="text-primary">SYS:</span> {systemStatus}
-            </span>
-            <span className="hidden md:inline">
-              <span className="text-primary">THREAT:</span>{' '}
-              <span className={threatLevel === 'LOW' ? 'text-accent' : 'text-warning'}>
-                {threatLevel}
-              </span>
-            </span>
+            <span className="hidden sm:inline">AI Security &amp; Trustworthy ML</span>
+            <span className="hidden md:inline">SRM University AP, India</span>
           </div>
           <div className="font-terminal text-xs text-muted-foreground">
-            <span className="text-primary">UTC:</span> {time.toISOString().slice(11, 19)}
+            <span className="text-primary">UTC</span> {time.toISOString().slice(11, 19)}
           </div>
         </div>
       </motion.div>

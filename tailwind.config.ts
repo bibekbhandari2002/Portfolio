@@ -52,18 +52,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        cyber: {
-          grid: "hsl(var(--cyber-grid))",
-          scanline: "hsl(var(--cyber-scanline))",
-          terminal: {
-            bg: "hsl(var(--cyber-terminal-bg))",
-            text: "hsl(var(--cyber-terminal-text))",
-          },
-          glow: {
-            cyan: "hsl(var(--cyber-glow-cyan))",
-            green: "hsl(var(--cyber-glow-green))",
-          },
-        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -76,11 +64,8 @@ export default {
         },
       },
       fontFamily: {
-        orbitron: ['Orbitron', 'sans-serif'],
-        terminal: ['Share Tech Mono', 'monospace'],
-        vt323: ['VT323', 'monospace'],
-        russo: ['Russo One', 'sans-serif'],
-        jetbrains: ['JetBrains Mono', 'monospace'],
+        sans: ['Inter Variable', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader Variable', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
