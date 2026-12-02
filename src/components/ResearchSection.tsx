@@ -7,7 +7,8 @@ const researchData = [
     title: "Dynamic Intervention for Misinformation Mitigation",
     affiliation: "TULIP Lab, Deakin University, Australia (remote)",
     supervisor: "Prof. Gang Li",
-    description: `My current project. It looks at how to step in while misinformation is spreading, choosing when and where to intervene as the situation changes rather than relying on a fixed, one-time response.`,
+    team: "Working with Xiaojuan Cheng, PhD candidate, Deakin Cyber Research and Innovation Centre",
+    description: `Misinformation is one of the main ways online information systems lose people's trust. Corrections usually arrive late, and the effort available to fight it is limited. I'm studying how that effort should be spent over time, using optimal control on models of how misinformation spreads through social networks. It's the same question behind the rest of my work, asked at the level of a whole system: how do you keep it reliable while someone is pushing false information into it?`,
     year: "2026–Present",
     status: "IN PROGRESS",
     outcome: "Ongoing"
@@ -89,6 +90,7 @@ export const ResearchSection = () => {
                   {item.title}
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">Supervisor: {item.supervisor}</p>
+                {item.team && <p className="mt-0.5 text-sm text-muted-foreground">{item.team}</p>}
 
                 <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/80">
                   {item.description.split('\n').map((line, i) => (

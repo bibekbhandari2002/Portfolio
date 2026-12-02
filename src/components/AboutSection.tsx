@@ -48,9 +48,11 @@ export const AboutSection = () => {
                 depend on.
               </p>
               <p>
-                Right now I'm working with <span className="text-foreground font-medium">Prof. Gang Li</span> at
-                the TULIP Lab, Deakin University, on dynamic intervention for misinformation mitigation. Before
-                this I worked with him on backdoor persistence in continual learning. At SRM, I worked on federated
+                Right now I'm working in{' '}
+                <span className="text-foreground font-medium">Prof. Gang Li</span>'s group at the TULIP Lab, Deakin
+                University, on dynamic intervention for misinformation mitigation, together with Xiaojuan Cheng, a
+                PhD candidate at the Deakin Cyber Research and Innovation Centre. Before this I worked with Prof. Li on backdoor persistence in
+                continual learning. At SRM, I worked on federated
                 learning on adversarial settings, and next on how AI agents from different
                 organizations can exchange messages in zero-trust architecture.
               </p>
