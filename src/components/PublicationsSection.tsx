@@ -89,6 +89,27 @@ export const PublicationsSection = () => {
             </motion.li>
           ))}
         </ol>
+
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a
+            href="https://scholar.google.com/citations?user=DjPTlqsAAAAJ&hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+          >
+            Google Scholar
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://www.researchgate.net/scientific-contributions/Bibek-Bhandari-2361790722"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+          >
+            ResearchGate
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </section>
   );

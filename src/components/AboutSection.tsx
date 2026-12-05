@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, MapPin, BookText } from 'lucide-react';
+import { Mail, Github, Linkedin, MapPin, BookText, GraduationCap, FlaskConical } from 'lucide-react';
 
 const links = [
   { icon: Mail, label: 'bibekavi22@gmail.com', href: 'mailto:bibekavi22@gmail.com' },
   { icon: Mail, label: 'bhandaribibek2002@gmail.com', href: 'mailto:bhandaribibek2002@gmail.com' },
+  { icon: GraduationCap, label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=DjPTlqsAAAAJ&hl=en' },
+  { icon: FlaskConical, label: 'ResearchGate', href: 'https://www.researchgate.net/scientific-contributions/Bibek-Bhandari-2361790722' },
   { icon: Github, label: 'GitHub', href: 'https://github.com/abhinavbibek' },
   { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/bibek-bhandari/' },
   { icon: BookText, label: 'Medium', href: 'https://medium.com/@bibekavi22' },
