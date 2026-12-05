@@ -100,15 +100,6 @@ export const PublicationsSection = () => {
             Google Scholar
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-          <a
-            href="https://www.researchgate.net/scientific-contributions/Bibek-Bhandari-2361790722"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
-          >
-            ResearchGate
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
         </div>
       </div>
     </section>
