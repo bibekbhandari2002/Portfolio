@@ -94,6 +94,6 @@
   }
 
   .link-underline {
-    @apply underline decoration-border underline-offset-4 transition-colors hover:decoration-primary;
+    @apply text-primary underline decoration-primary/40 decoration-1 underline-offset-4 transition-colors hover:decoration-primary;
   }
 }

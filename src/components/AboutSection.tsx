@@ -54,7 +54,7 @@ export const AboutSection = () => {
                   href="https://experts.deakin.edu.au/28663-gang-li"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground font-medium link-underline"
+                  className="font-medium link-underline"
                 >
                   Prof. Gang Li
                 </a>'s group at the{' '}
