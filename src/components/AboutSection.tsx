@@ -90,10 +90,10 @@ export const AboutSection = () => {
           >
             <div className="surface p-2.5 max-w-[260px] md:max-w-[380px] md:ml-auto">
               <img
-                src="/images/profile_new.webp"
+                src="/images/portrait.webp"
                 alt="Portrait of Bibek Bhandari"
-                width={703}
-                height={900}
+                width={778}
+                height={1000}
                 className="w-full h-auto rounded-xl bg-secondary"
               />
             </div>
