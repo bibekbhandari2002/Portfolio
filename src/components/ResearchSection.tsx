@@ -45,7 +45,7 @@ I compared it against existing robust aggregation methods under different client
 TBP is a layered zero-trust architecture built on mTLS/X.509 identity, ES256 message signing, policy enforcement, cognitive filtering, tool mediation and tamper-evident provenance. I implemented it as a 10-step Trust Gateway with a 29-field signed message schema, replay protection, tool and SSRF defenses, orchestration guardrails and SHA-256 provenance logs. It blocked all 14 attack variants in our evaluation suite.`,
     year: "Jun 2025–Dec 2025",
     status: "COMPLETED",
-    outcome: "Accepted at AICCoNS 2026 (Springer CCIS)"
+    outcome: "Accepted at AICCoNS 2026 (AIP Conference Proceedings)"
   }
 ];
 

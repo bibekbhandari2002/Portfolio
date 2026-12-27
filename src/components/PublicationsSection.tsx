@@ -8,13 +8,17 @@ const publications = [
     title: "TAP-FL: Trust-Aware and Privacy-Preserving Federated Learning under Adversarial and Heterogeneous Settings",
     venue: "2026 IEEE International Conference on Industry 4.0, Artificial Intelligence, and Communications Technology (IAICT), pp. 219–226",
     status: "Published",
-    link: "https://ieeexplore.ieee.org/document/11620953/"
+    links: [{ label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11620953/" }]
   },
   {
-    authors: "Bhandari, B., Nalajala, A., Inturi, A. R., Sai N., V., Kumar, N., & Mishra, P.",
-    title: "Trusted Boundary Protocol: A Unified Zero-Trust Architecture for Secure Agentic Intelligence",
-    venue: "AICCoNS 2026, to appear in Springer CCIS",
-    status: "Accepted"
+    authors: "Nalajala, A., Inturi, A. R., Sai N., V., Kumar, N., Mishra, P., & Bhandari, B.",
+    title: "Trusted Boundary Protocol (TBP): A Unified Zero-Trust Architecture for Secure Agentic Intelligence",
+    venue: "Second International Conference on Artificial Intelligence, Computation, Communication, and Network Security (AICCoNS 2026), to appear in AIP Conference Proceedings",
+    status: "Accepted",
+    links: [
+      { label: "Paper page", href: "/papers/trusted-boundary-protocol/" },
+      { label: "PDF (accepted manuscript)", href: "/papers/trusted-boundary-protocol/tbp-accepted-manuscript.pdf" }
+    ]
   },
   {
     authors: "Bhandari, B., et al.",
@@ -73,17 +77,21 @@ export const PublicationsSection = () => {
                   >
                     {pub.status}
                   </span>
-                  {pub.link && (
-                    <a
-                      href={pub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
-                    >
-                      IEEE Xplore
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                  {pub.links?.map((link) => {
+                    const external = link.href.startsWith('http');
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target={external ? '_blank' : undefined}
+                        rel={external ? 'noopener noreferrer' : undefined}
+                        className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline underline-offset-4"
+                      >
+                        {link.label}
+                        {external && <ExternalLink className="w-3.5 h-3.5" />}
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </motion.li>

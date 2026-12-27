@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /papers/
 
 Sitemap: https://bibekbhandari.name.np/sitemap.xml

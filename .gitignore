@@ -36,3 +36,10 @@ dist-ssr
 
 # Personal CV (contains phone number and referee contacts)
 CV_PhD.pdf
+
+# Conference files from CMT (originals; the public copy lives in public/papers/)
+Trusted Boundary Protocol.pdf
+Paper ID_847.pdf
+Paper ID_847.docx
+Copyright_847.pdf
+Plagiarism Report_847.pdf
